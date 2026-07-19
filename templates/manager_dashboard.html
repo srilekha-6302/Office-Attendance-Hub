@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Manager Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Attendance Manager Dashboard</h1>
+    <div class="text-muted">Status for {{ report_date }}</div>
+  </div>
+  <form class="d-flex gap-2" method="get">
+    <input class="form-control" type="date" name="date" value="{{ report_date }}">
+    <button class="btn btn-primary">View</button>
+  </form>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted">Employees</div><div class="fs-4">{{ stats.employees }}</div></div></div></div>
+  <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted">Present</div><div class="fs-4 text-success">{{ stats.present }}</div></div></div></div>
+  <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted">Absent</div><div class="fs-4 text-danger">{{ stats.absent }}</div></div></div></div>
+  <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted">Submitted</div><div class="fs-4">{{ stats.submitted }}</div></div></div></div>
+  <div class="col-md-2"><div class="card stat-card"><div class="card-body"><div class="text-muted">Pending Teams</div><div class="fs-4">{{ pending_teams|length }}</div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">Team Summary</h2>
+        </div>
+        <table class="table align-middle">
+          <thead><tr><th>Team</th><th>Present</th><th>Absent</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            {% for row in team_rows %}
+            <tr>
+              <td>{{ row.team }}</td>
+              <td>{{ row.present_count }}</td>
+              <td>{{ row.absent_count }}</td>
+              <td>
+                {% if row.status == 'Submitted' %}
+                  <span class="badge text-bg-success">Submitted</span>
+                {% else %}
+                  <span class="badge text-bg-warning">Pending</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.attendance_details', team=row.team, date=report_date.isoformat()) }}">View Details</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">Submitted Attendance</h2>
+          <div>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.report_excel', report_type='daily') }}">Excel</a>
+            <a class="btn btn-outline-danger btn-sm" href="{{ url_for('main.report_pdf', report_type='daily') }}">PDF</a>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr><th>Employee</th><th>Team</th><th>Status</th><th>Submitted By</th></tr>
+            </thead>
+            <tbody>
+              {% for row in attendance_rows %}
+              <tr>
+                <td>{{ row.employee.name }}</td>
+                <td>{{ row.employee.team }}</td>
+                <td>
+                  {% if row.attendance_status == 'Present' %}
+                    <span class="badge text-bg-success">Present</span>
+                  {% else %}
+                    <span class="badge text-bg-danger">Absent</span>
+                  {% endif %}
+                </td>
+                <td>{{ row.submitter.username }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

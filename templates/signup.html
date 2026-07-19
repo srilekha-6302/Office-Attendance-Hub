@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7 col-md-9">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Create Account</h1>
+        <form method="post" id="signup-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Employee Name</label>
+              <input class="form-control" name="employee_name" value="{{ form_data.get('employee_name', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Employee ID</label>
+              <input class="form-control" name="employee_id" value="{{ form_data.get('employee_id', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <input class="form-control" type="email" name="email" value="{{ form_data.get('email', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input class="form-control" name="username" value="{{ form_data.get('username', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role</label>
+              <select class="form-select" name="role" id="role" required>
+                <option value="">Select role</option>
+                <option value="AM" {% if form_data.get('role') == 'AM' %}selected{% endif %}>Admin</option>
+                <option value="TL" {% if form_data.get('role') == 'TL' %}selected{% endif %}>Team Leader</option>
+                <option value="Employee" {% if form_data.get('role') == 'Employee' %}selected{% endif %}>Employee</option>
+              </select>
+            </div>
+            <div class="col-md-6" id="team-field">
+              <label class="form-label">Team</label>
+              <select class="form-select" name="team">
+                <option value="">Select team</option>
+                {% for team in teams %}
+                  <option value="{{ team.name }}" {% if form_data.get('team') == team.name %}selected{% endif %}>{{ team.name }}</option>
+                {% endfor %}
+              </select>
+              <div class="form-text">Required for Team Leaders and Employees.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input class="form-control" type="password" name="password" id="password" required>
+                <button class="btn btn-outline-secondary password-toggle" type="button" data-target="password" aria-label="Show password">
+                  <span class="me-1" aria-hidden="true">&#128065;</span>
+                  <span class="toggle-label">Show</span>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Confirm Password</label>
+              <div class="input-group">
+                <input class="form-control" type="password" name="confirm_password" id="confirm_password" required>
+                <button class="btn btn-outline-secondary password-toggle" type="button" data-target="confirm_password" aria-label="Show confirm password">
+                  <span class="me-1" aria-hidden="true">&#128065;</span>
+                  <span class="toggle-label">Show</span>
+                </button>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary">Register</button>
+              <a class="btn btn-outline-secondary" href="{{ url_for('auth.login') }}">Login</a>
+            </div>
+          </div>
+        </form>
+        <div class="alert alert-info mt-3 mb-0">
+          Password must be at least 8 characters and include uppercase, lowercase, number, and special character.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const role = document.getElementById('role');
+    const teamField = document.getElementById('team-field');
+    const toggleButtons = document.querySelectorAll('.password-toggle');
+
+    function toggleFields() {
+      const value = role.value;
+      const showTeam = value === 'TL' || value === 'Employee';
+
+      teamField.classList.toggle('d-none', !showTeam);
+      const teamSelect = teamField.querySelector('select');
+      teamSelect.required = showTeam;
+    }
+
+    toggleButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = document.getElementById(button.dataset.target);
+        const isPassword = target.type === 'password';
+        target.type = isPassword ? 'text' : 'password';
+        button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        button.querySelector('.toggle-label').textContent = isPassword ? 'Hide' : 'Show';
+      });
+    });
+
+    role.addEventListener('change', toggleFields);
+    toggleFields();
+  })();
+</script>
+{% endblock %}

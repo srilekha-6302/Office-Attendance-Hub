@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Edit Employee{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Edit Employee</h1>
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Employee ID</label>
+              <input class="form-control" name="employee_id" value="{{ employee.employee_id }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Employee Name</label>
+              <input class="form-control" name="name" value="{{ employee.name }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" type="email" name="email" value="{{ employee.email or '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Mobile Number</label>
+              <input class="form-control" name="mobile" value="{{ employee.mobile or '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Department</label>
+              <input class="form-control" name="department" value="{{ employee.department or '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Team</label>
+              <select class="form-select" name="team" required>
+                {% for team in teams %}
+                  <option value="{{ team.name }}" {% if employee.team == team.name %}selected{% endif %}>{{ team.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Designation</label>
+              <input class="form-control" name="designation" value="{{ employee.designation or '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Joining</label>
+              <input class="form-control" type="date" name="joining_date" value="{{ employee.joining_date.isoformat() if employee.joining_date else '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Status</label>
+              <select class="form-select" name="status">
+                <option value="Active" {% if employee.status == 'Active' %}selected{% endif %}>Active</option>
+                <option value="Inactive" {% if employee.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary">Update</button>
+              <a class="btn btn-outline-secondary" href="{{ url_for('main.employees') }}">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <form class="row g-2 mb-3" method="get">
+      <div class="col-md-8"><input class="form-control" name="q" value="{{ q }}" placeholder="Search by employee ID, name, team, or date"></div>
+      <div class="col-md-4"><button class="btn btn-primary">Search</button></div>
+    </form>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Employee</th><th>Team</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for row in results %}
+          <tr>
+            <td>{{ row.employee.employee_id }} - {{ row.employee.name }}</td>
+            <td>{{ row.employee.team }}</td>
+            <td>{{ row.attendance_date }}</td>
+            <td>{{ row.attendance_status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

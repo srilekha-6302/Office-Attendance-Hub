@@ -1,0 +1,32 @@
+body {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4f9 100%);
+  min-height: 100vh;
+}
+
+.card {
+  border: 0;
+  border-radius: 1rem;
+}
+
+.stat-card {
+  min-height: 120px;
+}
+
+.password-toggle {
+  min-width: 96px;
+}
+
+.attendance-table .form-check {
+  margin-bottom: 0;
+}
+
+.attendance-table .form-check-input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+}
+
+.attendance-table .form-check-label {
+  margin-left: 0.35rem;
+  font-weight: 500;
+}

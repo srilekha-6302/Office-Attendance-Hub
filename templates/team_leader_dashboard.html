@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Team Leader Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Team Leader Dashboard</h1>
+    <div class="text-muted">Team {{ team }} | {{ attendance_date.strftime('%d-%b-%Y') }}</div>
+  </div>
+  {% if submitted %}
+    <span class="badge text-bg-success fs-6">Submitted</span>
+  {% else %}
+    <span class="badge text-bg-warning fs-6">Pending Review</span>
+  {% endif %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    {% if employees %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Team</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for employee in employees %}
+          {% set status = status_map.get(employee.id, 'Pending') %}
+          <tr>
+            <td>{{ employee.employee_id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.team }}</td>
+            <td>
+              {% if status == 'Present' %}
+                <span class="badge text-bg-success">Present</span>
+              {% elif status == 'Absent' %}
+                <span class="badge text-bg-danger">Absent</span>
+              {% else %}
+                <span class="badge text-bg-warning">Pending</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+      {% if not submitted %}
+        <form method="post" action="{{ url_for('main.submit_team_attendance') }}" class="m-0">
+          <button class="btn btn-primary" type="submit">Submit to Admin</button>
+        </form>
+      {% else %}
+        <div class="text-muted">Submitted by {{ submission.submitter.username }} on {{ submission.submitted_at.strftime('%d-%b-%Y %H:%M') }}</div>
+      {% endif %}
+    </div>
+    {% else %}
+      <div class="alert alert-info mb-0">No employees are assigned to {{ team }} yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

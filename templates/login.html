@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Login</h1>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Username, Email, or Employee ID</label>
+            <input class="form-control" name="identifier" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me">
+            <label class="form-check-label" for="remember_me">Remember Me</label>
+          </div>
+          <button class="btn btn-primary">Sign In</button>
+        </form>
+        <p class="text-muted mt-3 mb-1">New user? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+        <p class="text-muted mb-0">Demo users: <code>am/password</code> or <code>tl1/password</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

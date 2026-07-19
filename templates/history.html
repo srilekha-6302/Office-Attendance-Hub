@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h5">Attendance History</h1>
+    <form class="row g-2 mb-3" method="get">
+      <div class="col-md-4">
+        <select class="form-select" name="team">
+          <option value="">All Teams</option>
+          {% for team_name in teams %}
+          <option value="{{ team_name }}">{{ team_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input class="form-control" type="date" name="date">
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-primary">Filter</button>
+      </div>
+    </form>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Employee</th><th>Team</th><th>Date</th><th>Status</th><th>Submitted By</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.employee.employee_id }} - {{ row.employee.name }}</td>
+            <td>{{ row.employee.team }}</td>
+            <td>{{ row.attendance_date }}</td>
+            <td>{{ row.attendance_status }}</td>
+            <td>{{ row.submitter.username }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

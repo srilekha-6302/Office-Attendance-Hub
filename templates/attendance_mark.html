@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Office Attendance Hub</h1>
+    <div class="text-muted">Date: {{ attendance_date.strftime('%d-%b-%Y') }}</div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="get" class="row g-3 mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Team</label>
+        <select class="form-select" name="team">
+          <option value="">Select Team</option>
+          {% for team in teams %}
+          <option value="{{ team.name }}" {% if selected_team == team.name %}selected{% endif %}>{{ team.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Attendance Date</label>
+        <input class="form-control" type="date" name="attendance_date" value="{{ attendance_date.isoformat() }}">
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button class="btn btn-outline-primary w-100">Load Employees</button>
+      </div>
+    </form>
+
+    {% if selected_team %}
+    <form method="post">
+      <input type="hidden" name="team" value="{{ selected_team }}">
+      <input type="hidden" name="attendance_date" value="{{ attendance_date.isoformat() }}">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle attendance-table">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Attendance</th>
+              <th>Employee ID</th>
+              <th>Employee Name</th>
+              <th>Team</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for employee in employees %}
+            <tr>
+              <td>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="present-{{ employee.id }}" name="present_{{ employee.id }}" {% if status_map.get(employee.id) == 'Present' %}checked{% endif %}>
+                  <label class="form-check-label" for="present-{{ employee.id }}">Present</label>
+                </div>
+              </td>
+              <td>{{ employee.employee_id }}</td>
+              <td>{{ employee.name }}</td>
+              <td>{{ employee.team }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if employees %}
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button class="btn btn-primary" name="action" value="save">Save Attendance</button>
+        <button class="btn btn-success" name="action" value="submit">Submit Attendance</button>
+        <button class="btn btn-outline-secondary" type="reset">Reset</button>
+      </div>
+      <div class="form-text mt-2">Checked means Present. Unchecked means Absent.</div>
+      {% else %}
+      <div class="alert alert-info mb-0">No employees were found for this team.</div>
+      {% endif %}
+    </form>
+    {% else %}
+    <div class="alert alert-info mb-0">Please select a team to load employees.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
